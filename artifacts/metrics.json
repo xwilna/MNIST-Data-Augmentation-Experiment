@@ -1,0 +1,22 @@
+{
+  "experiment": "MLP 784-128-10 trained with vs without data augmentation; same originals, same hyperparameters, same test set",
+  "augmentation": "per copy: rotation U(-12,12) deg, scale U(0.9,1.1), shift U(-2,2) px, Gaussian noise sigma=0.05 (NumPy bilinear)",
+  "dataset": "MNIST canonical split (60,000 train / 10,000 test), subsampled as below",
+  "original_train_size": 4000,
+  "copies_per_image": 2,
+  "test_size": 3000,
+  "seed": 42,
+  "baseline": {
+    "train_size": 4000,
+    "epochs_run": 24,
+    "test_accuracy": 0.927,
+    "runtime_seconds": 2.3
+  },
+  "augmented": {
+    "train_size": 12000,
+    "epochs_run": 27,
+    "test_accuracy": 0.9543,
+    "runtime_seconds": 10.0
+  },
+  "accuracy_delta_augmented_minus_baseline": 0.0273
+}
